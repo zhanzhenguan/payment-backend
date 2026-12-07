@@ -28,7 +28,14 @@ public class AliPayController {
     @Operation(summary = "统一收单下单，返回支付表单")
     @PostMapping("/trade/page/pay/{productId}")
     public ApiResponse<Map<String, Object>> tradePagePay(@PathVariable Long productId) {
-        return ApiResponse.ok(Map.of("formStr", aliPayService.tradeCreate(productId)));
+
+        //支付宝开放平台接受 request 请求对象后
+        // 会为开发者生成一个html 形式的 form表单，包含自动提交的脚本
+        String formStr = aliPayService.tradeCreate(productId);
+        //我们将form表单字符串返回给前端程序，之后前端将会调用自动提交脚本，进行表单的提交
+        //此时，表单会自动提交到action属性所指向的支付宝开放平台中，从而为用户展示一个支付页面
+
+        return ApiResponse.ok(Map.of("formStr", formStr));
     }
 
     /**

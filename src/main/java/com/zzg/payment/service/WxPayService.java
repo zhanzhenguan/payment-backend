@@ -31,6 +31,7 @@ import com.wechat.pay.java.service.refund.model.Refund;
 import com.wechat.pay.java.service.refund.model.Status;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -305,19 +306,32 @@ public class WxPayService {
     }
 
     private NativePayService wxNativePayService() {
-        return wxNativePayServiceProvider.getObject();
+        return wxClient(wxNativePayServiceProvider, "NativePayService");
     }
 
     private RefundService wxRefundService() {
-        return wxRefundServiceProvider.getObject();
+        return wxClient(wxRefundServiceProvider, "RefundService");
     }
 
     private NotificationParser wxNotificationParser() {
-        return wxNotificationParserProvider.getObject();
+        return wxClient(wxNotificationParserProvider, "NotificationParser");
     }
 
     private BillDownloadService wxBillDownloadService() {
-        return wxBillDownloadServiceProvider.getObject();
+        return wxClient(wxBillDownloadServiceProvider, "BillDownloadService");
+    }
+
+    /**
+     * 取微信 SDK 客户端。SDK 初始化会下载平台证书，
+     * 商户证书过期或网络不可达时转成业务异常，避免抛出难以理解的 Bean 创建异常。
+     */
+    private <T> T wxClient(ObjectProvider<T> provider, String clientName) {
+        try {
+            return provider.getObject();
+        } catch (BeansException e) {
+            throw new BizException("微信支付客户端初始化失败（" + clientName
+                    + "），请检查商户证书是否过期、商户号与证书序列号是否匹配");
+        }
     }
 
     private RequestParam buildRequestParam(String serial, String timestamp, String nonce,

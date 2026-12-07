@@ -1,6 +1,7 @@
 package com.zzg.payment.task;
 
 import com.zzg.payment.common.enums.PayType;
+import com.zzg.payment.common.exception.BizException;
 import com.zzg.payment.domain.entity.OrderInfo;
 import com.zzg.payment.domain.entity.RefundInfo;
 import com.zzg.payment.service.OrderInfoService;
@@ -32,6 +33,9 @@ public class WxPayTask {
         for (OrderInfo orderInfo : orderInfoList) {
             try {
                 wxPayService.checkOrderStatus(orderInfo.getOrderNo());
+            } catch (BizException e) {
+                log.warn("核对微信订单状态失败 orderNo={}, reason={}",
+                        orderInfo.getOrderNo(), e.getMessage());
             } catch (Exception e) {
                 log.error("核对微信订单状态失败 orderNo={}", orderInfo.getOrderNo(), e);
             }
@@ -47,6 +51,9 @@ public class WxPayTask {
         for (RefundInfo refundInfo : refundInfoList) {
             try {
                 wxPayService.checkRefundStatus(refundInfo.getRefundNo());
+            } catch (BizException e) {
+                log.warn("核对微信退款状态失败 refundNo={}, reason={}",
+                        refundInfo.getRefundNo(), e.getMessage());
             } catch (Exception e) {
                 log.error("核对微信退款状态失败 refundNo={}", refundInfo.getRefundNo(), e);
             }

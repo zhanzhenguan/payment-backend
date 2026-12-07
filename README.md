@@ -131,18 +131,3 @@ java -jar target/payment-backend-1.0.0.jar
 | 退款状态检查 | `0/30 * * * * ?` | 补偿查询处理中退款的状态 |
 
 可通过 `ORDER_CHECK_CRON`、`REFUND_CHECK_CRON` 环境变量调整。
-
-## 关联远程仓库
-
-当前目录尚未初始化 Git，关联仓库时执行：
-
-```bash
-git init
-git add .
-git commit -m "chore: init payment-backend"
-git branch -M main
-git remote add origin <你的仓库地址>
-git push -u origin main
-```
-
-> 推送前请确认 `wxpay.properties`、`alipay-sandbox.properties`、`*.pem`、`target/`、`.idea/` 均未被纳入版本库。

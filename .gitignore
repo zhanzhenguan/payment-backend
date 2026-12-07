@@ -8,11 +8,11 @@ target/
 .vscode/
 
 # 本地私有配置与密钥，禁止入库
-src/main/resources/wxpay.properties
-src/main/resources/alipay-sandbox.properties
-*.pem
-apiclient_key.pem
-cert/
+# src/main/resources/wxpay.properties
+# src/main/resources/alipay-sandbox.properties
+# *.pem
+# apiclient_key.pem
+# cert/
 
 logs/
 *.log
